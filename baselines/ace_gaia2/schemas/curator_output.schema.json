@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACEGAIA2CuratorOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reasoning", "operations"],
+  "properties": {
+    "reasoning": {"type": "string", "minLength": 1},
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "section", "content"],
+        "properties": {
+          "type": {"const": "ADD"},
+          "section": {
+            "enum": [
+              "strategies_and_hard_rules",
+              "apis_to_use_for_specific_information",
+              "useful_code_snippets_and_templates",
+              "common_mistakes_and_correct_strategies",
+              "problem_solving_heuristics_and_workflows",
+              "verification_checklist",
+              "troubleshooting_and_pitfalls",
+              "others"
+            ]
+          },
+          "content": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[target]
+dataset = "meta-agents-research-environments/gaia2-cli"
+splits = ["{{ABILITY}}"]
+subset_manifest = "{{SUBSET_MANIFEST}}"
+
+[agent]
+image = "{{IMAGE}}"
+provider = "openai-compat"
+model = "{{MODEL}}"
+api_key_env = "{{API_KEY_ENV}}"
+base_url = "{{BASE_URL}}"
+thinking = "off"
+volumes = ["{{RUNTIME_ROOT}}:/opt/gaia2_memory:ro"]
+
+[judge]
+provider = "openai"
+model = "{{JUDGE_MODEL}}"
+api_key_env = "{{JUDGE_API_KEY_ENV}}"
+base_url = "{{JUDGE_BASE_URL}}"
+
+[run]
+timeout = {{TIMEOUT}}
+health_timeout = 180
+concurrency = {{CONCURRENCY}}
+pass_at = 1
+output_dir = "{{OUTPUT_DIR}}"
+log_level = "INFO"

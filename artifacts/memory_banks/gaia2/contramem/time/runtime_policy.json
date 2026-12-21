@@ -1,0 +1,15 @@
+{
+  "pre_tool_memory_enabled": false,
+  "state_tool_memory_enabled": false,
+  "dynamic_skill_memory_enabled": false,
+  "pre_write_dynamic_skill_enabled": false,
+  "state_triggered_dynamic_skill_enabled": false,
+  "pre_tool_require_specific_signal": false,
+  "pre_tool_hard_block_risky": false,
+  "pinned_card_ids": [
+    "skill::sweep_2f4b0707d324",
+    "skill::skill_fce26422b91c"
+  ],
+  "late_tick_reinject_card_id": "skill::skill_fce26422b91c",
+  "function_verb_intent_filter": true
+}

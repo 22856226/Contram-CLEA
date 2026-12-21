@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/zorazrw/agent-workflow-memory",
+  "commit": "8c0ff8cd11d648c8fceb99e4e42f37e3b75381b1",
+  "license": "Apache-2.0",
+  "files": {
+    "webarena_instruction.txt": "e05a424931cba5ea442c37f1c9a23d18f3e6c4b959646383eadc662a6d2a3ce9",
+    "webarena_one_shot.txt": "256e1d5c96ebef4a152915df393e3381bf0a9221e62307eb17df0c84006414ca",
+    "mind2web_instruction_action.txt": "a061d3a084a7588cf4816947ca06af2c740008844676c995b38cb96718a3cdf3",
+    "mind2web_one_shot_action.txt": "d5bc9dc615f5db2e5c2cb9df77d56448f24ca40d9ed88443181060691a177d26"
+  }
+}
+

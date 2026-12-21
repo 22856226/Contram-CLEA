@@ -1,0 +1,20 @@
+## STRATEGIES AND HARD RULES
+[shr-00005] Before calling an unfamiliar GAIA2 command or subcommand, inspect its `--help` output to confirm the available operation and arguments.
+[shr-00006] Work in small, observable steps and verify the relevant current state before making an irreversible or state-changing call.
+
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] Use the Contacts app as the authoritative source for stored people and contact attributes rather than inferring those attributes from incidental message or email text.
+
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00007] When a collection command exposes offset/limit or another pagination mechanism, continue until its observed exhaustion condition before treating the candidate set as complete.
+
+## VERIFICATION CHECKLIST
+
+## TROUBLESHOOTING AND PITFALLS
+
+## OTHERS
+[misc-00008] When the task is complete, return the result directly to the user; do not use an app messaging command merely to deliver the final answer.

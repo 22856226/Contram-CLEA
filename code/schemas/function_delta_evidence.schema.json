@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FunctionDeltaEvidence",
+  "type": "object",
+  "required": [
+    "evidence_batch_id",
+    "target_tool",
+    "app",
+    "function",
+    "batch_scope",
+    "aggregate_stats_delta",
+    "call_groups_delta",
+    "failure_contexts_delta",
+    "nearby_tool_patterns_delta",
+    "result_contracts_seen_delta",
+    "evidence_refs_sample"
+  ],
+  "properties": {
+    "target_tool": {"type": "string", "pattern": "^[^.]+[.].+"},
+    "call_groups_delta": {"type": "array"},
+    "observations_delta": {
+      "description": "Pipeline-private field used to merge the evidence store; not part of final memory."
+    }
+  }
+}
+

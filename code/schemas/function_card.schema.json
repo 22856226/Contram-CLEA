@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RuntimeFunctionCard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "card_id",
+    "tool",
+    "what_it_does",
+    "arguments",
+    "returns",
+    "usage_rules",
+    "common_mistakes",
+    "side_effects"
+  ],
+  "properties": {
+    "card_id": {
+      "type": "string",
+      "pattern": "^function::[^.]+[.].+"
+    },
+    "tool": {
+      "type": "string",
+      "pattern": "^[^.]+[.].+"
+    },
+    "app": {
+      "type": "string"
+    },
+    "function": {
+      "type": "string"
+    },
+    "what_it_does": {
+      "type": "string"
+    },
+    "arguments": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string"},
+          "meaning": {"type": "string"},
+          "value_form": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "returns": {
+      "type": "string"
+    },
+    "usage_rules": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {"type": "string"}
+    },
+    "common_mistakes": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {"type": "string"}
+    },
+    "side_effects": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {"type": "string"}
+    }
+  }
+}

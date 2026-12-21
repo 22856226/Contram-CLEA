@@ -1,0 +1,22 @@
+{
+  "profile": "appworld_release_add_only_no_gt",
+  "feedback_mode": "no_gt",
+  "seed": 100,
+  "num_epochs": 1,
+  "source_split": "reference",
+  "source_models": ["GPT55", "claude_sonnet", "deepseek"],
+  "builder": {
+    "provider": "azure_openai",
+    "model": "gpt-5.5",
+    "reasoning_effort": "high",
+    "api_mode": "chat",
+    "max_completion_tokens": 4096,
+    "timeout_seconds": 900,
+    "max_retries": 1,
+    "prompt_cache_key": "ace-gaia2-no-gt-v1",
+    "prompt_cache_retention": "24h"
+  },
+  "playbook_token_budget": 80000,
+  "prompt_token_budget": 900000,
+  "save_prompts": true
+}

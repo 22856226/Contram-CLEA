@@ -1,0 +1,47 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# External dependencies and local checkouts
+external/
+
+# Generated experiment artifacts live in the data/results release, not Part 1.
+data/
+datasets/
+experiments/
+runs/
+outputs/
+memory_builds/
+skill_memory_runs/
+function_card_runs/
+configs/generated/
+debug/
+archive/
+paper/main/
+paper/memory_banks/
+paper/reports/
+paper/figures/
+
+# Large or sensitive run artifacts
+*.jsonl
+*.log
+*.sqlite
+*.db
+trace.html
+trace.jsonl
+events.jsonl
+result.json
+agent_response.txt
+
+# Audited public artifacts.
+!artifacts/
+!artifacts/**

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACEGAIA2Reflection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasoning",
+    "error_identification",
+    "root_cause_analysis",
+    "correct_approach",
+    "key_insight"
+  ],
+  "properties": {
+    "reasoning": {"type": "string", "minLength": 1},
+    "error_identification": {"type": "string", "minLength": 1},
+    "root_cause_analysis": {"type": "string", "minLength": 1},
+    "correct_approach": {"type": "string", "minLength": 1},
+    "key_insight": {"type": "string", "minLength": 1}
+  }
+}

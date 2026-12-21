@@ -1,0 +1,111 @@
+{
+  "ability_order": [
+    "execution",
+    "search",
+    "ambiguity",
+    "adaptability",
+    "time"
+  ],
+  "main_heldout_passes": {
+    "GPT-5.5": {
+      "no_memory": [19, 21, 5, 7, 3],
+      "self_memory": [29, 37, 16, 14, 5],
+      "contramem": [32, 40, 21, 22, 7]
+    },
+    "Claude Sonnet 4.6": {
+      "no_memory": [16, 23, 7, 9, 1],
+      "self_memory": [24, 32, 21, 21, 4],
+      "contramem": [30, 34, 23, 17, 1]
+    },
+    "DeepSeek V4 Pro": {
+      "no_memory": [14, 19, 5, 7, 1],
+      "self_memory": [21, 31, 13, 14, 1],
+      "contramem": [30, 31, 22, 21, 1]
+    },
+    "Qwen3.7 Plus": {
+      "no_memory": [10, 19, 2, 6, 0],
+      "contramem": [20, 27, 8, 16, 0]
+    }
+  },
+  "reference_passes": {
+    "GPT-5.5": {
+      "no_memory": [18, 21, 4, 7, 1],
+      "contramem": [28, 37, 24, 14, 4]
+    },
+    "Claude Sonnet 4.6": {
+      "no_memory": [15, 23, 8, 8, 1],
+      "contramem": [28, 28, 21, 20, 0]
+    },
+    "DeepSeek V4 Pro": {
+      "no_memory": [13, 19, 5, 7, 0],
+      "contramem": [29, 29, 17, 19, 0]
+    },
+    "Qwen3.7 Plus": {
+      "no_memory": [5, 17, 3, 7, 0],
+      "contramem": [15, 24, 8, 13, 0]
+    }
+  },
+  "component_passes": {
+    "no_memory": [19, 21, 5],
+    "self_memory": [29, 37, 16],
+    "gpt55_multi_rollout": [30, 37, 17],
+    "function_cards_only": [27, 34, 12],
+    "skill_cards_only": [24, 40, 16],
+    "contramem": [32, 40, 21]
+  },
+  "prior_memory_passes": {
+    "no_memory": [19, 21, 5],
+    "raw_trajectory_retrieval": [18, 30, 7],
+    "awm": [17, 34, 6],
+    "ace": [20, 28, 5],
+    "contramem": [32, 40, 21]
+  },
+  "curator_ablation": {
+    "execution": {
+      "append_only_cards": 75,
+      "curated_cards": 59,
+      "append_only_passes": 26,
+      "curated_passes": 32
+    },
+    "search": {
+      "append_only_cards": 74,
+      "curated_cards": 62,
+      "append_only_passes": 39,
+      "curated_passes": 40
+    },
+    "ambiguity": {
+      "append_only_cards": 69,
+      "curated_cards": 47,
+      "append_only_passes": 19,
+      "curated_passes": 21
+    },
+    "adaptability": {
+      "append_only_cards": 55,
+      "curated_cards": 37,
+      "append_only_passes": 20,
+      "curated_passes": 22
+    }
+  },
+  "shared_bank_cards": {
+    "function": 74,
+    "execution": 59,
+    "search": 62,
+    "ambiguity": 47,
+    "adaptability": 37,
+    "time": 51,
+    "skill_total": 256
+  },
+  "heldout_event_means": {
+    "execution": [30.3, 31.1],
+    "search": [55.6, 40.2],
+    "ambiguity": [29.5, 24.3],
+    "adaptability": [19.0, 20.7],
+    "time": [70.9, 61.0],
+    "macro": [41.1, 35.5]
+  },
+  "paired_flips": {
+    "failure_to_pass": 232,
+    "pass_to_failure": 23,
+    "mcnemar_chi_square": 171.3
+  }
+}

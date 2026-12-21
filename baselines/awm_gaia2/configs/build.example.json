@@ -1,0 +1,20 @@
+{
+  "profile": "awm_offline_matched_success_v1",
+  "source_split": "reference",
+  "source_models": ["GPT55", "Claude", "deepseek"],
+  "builder": {
+    "provider": "azure_openai",
+    "model": "gpt-5.5",
+    "reasoning_effort": "high",
+    "api_mode": "chat",
+    "max_completion_tokens": 16384,
+    "timeout_seconds": 900,
+    "max_retries": 2,
+    "prompt_cache_key": "awm-gaia2-offline-v1",
+    "prompt_cache_retention": "24h"
+  },
+  "prompt_token_budget": 125000,
+  "save_prompt": true,
+  "trajectory_policy": "all_successful_matched_source_trajectories",
+  "runtime_delivery": "full_ability_library_at_task_start"
+}

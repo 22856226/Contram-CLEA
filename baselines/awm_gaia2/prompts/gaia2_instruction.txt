@@ -1,0 +1,7 @@
+Given a list of GAIA2 application tasks, your task is to extract the common workflows to solve these tasks.
+Each given task contains a natural-language instruction and an ordered series of application API actions and resulting environment states. Find repetitive subsets of actions across multiple tasks and extract each of them as a workflow.
+Each workflow should be a commonly reused sub-routine of the tasks. Do not generate similar or overlapping workflows. Each workflow should have at least two steps. Represent non-fixed elements, such as entity names, dates, identifiers, query text, and message content, with descriptive variable names as shown in the example.
+Keep invariant elements, such as application and function names and stable documented enum values, because they remain invariant across tasks.
+Try to generate as many non-overlapping workflows as needed to cover the tasks in the input list.
+
+Do not copy source-specific names, identifiers, exact task answers, or verifier text into a workflow. Output only the Summary Workflows, using the format demonstrated below.

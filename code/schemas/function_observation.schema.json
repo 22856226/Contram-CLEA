@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FunctionObservation",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "trajectory_id",
+    "scenario_id",
+    "ability",
+    "model",
+    "condition",
+    "task_for_learning_text",
+    "sanitization_policy",
+    "actor",
+    "actor_source",
+    "is_agent_observed_action",
+    "is_environment_event",
+    "tool",
+    "app",
+    "function",
+    "args_for_llm",
+    "result_summary_for_llm",
+    "args_deidentified",
+    "args_canonical",
+    "args_grouping_canonical",
+    "result_schema_signature",
+    "local_context",
+    "evidence_ref"
+  ],
+  "properties": {
+    "observation_id": {"type": "string"},
+    "trajectory_id": {"type": "string"},
+    "scenario_id": {"type": "string"},
+    "tool": {"type": "string", "pattern": "^[^.]+[.].+"},
+    "evidence_ref": {
+      "type": "object",
+      "required": ["trajectory_id", "global_step_id", "source_event_index"]
+    }
+  }
+}

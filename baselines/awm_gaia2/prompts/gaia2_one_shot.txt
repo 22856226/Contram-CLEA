@@ -1,0 +1,79 @@
+## Concrete Examples
+
+Query: Find the earliest event in a requested date range and send its title.
+Actions and Environments:
+<action>
+Calendar.get_calendar_events_from_to(start_datetime={range_start}, end_datetime={range_end}, offset=0, limit=50)
+</action>
+<environment>
+The call returns a page of calendar events and a total count.
+</environment>
+<action>
+Calendar.get_calendar_events_from_to(start_datetime={range_start}, end_datetime={range_end}, offset={next_offset}, limit=50)
+</action>
+<environment>
+The next page completes the requested range.
+</environment>
+<action>
+AgentUserInterface.send_message_to_user(content={requested_event_title})
+</action>
+
+Query: Find all contacts matching a requested property and report their names.
+Actions and Environments:
+<action>
+Contacts.get_contacts(offset=0)
+</action>
+<environment>
+The call returns contacts and pagination metadata.
+</environment>
+<action>
+Contacts.get_contacts(offset={next_offset})
+</action>
+<environment>
+The next page reaches the end of the contact collection.
+</environment>
+<action>
+AgentUserInterface.send_message_to_user(content={matching_contact_names})
+</action>
+
+Query: Find the most recent email matching a requested sender and folder.
+Actions and Environments:
+<action>
+EmailClientV2.search_emails(query={sender_query}, folder_name={folder_name})
+</action>
+<environment>
+The call returns the matching email records.
+</environment>
+<action>
+AgentUserInterface.send_message_to_user(content={requested_email_field})
+</action>
+
+## Summary Workflows
+
+Workflow 1: Enumerate a paginated application collection
+<think>
+Query the requested collection from its first page and inspect the returned count or pagination metadata before deciding that the collection is complete.
+</think>
+<action>
+{App}.{list_function}({task_filters}, offset=0, limit={page_size})
+</action>
+<think>
+If more records remain, advance the offset and continue until the collection is exhausted.
+</think>
+<action>
+{App}.{list_function}({task_filters}, offset={next_offset}, limit={page_size})
+</action>
+
+Workflow 2: Return only the requested field after evidence collection
+<think>
+Query the relevant application collection using the task's requested filters.
+</think>
+<action>
+{App}.{search_function}({task_filters})
+</action>
+<think>
+After collecting the complete relevant set, select or aggregate only the field requested by the user.
+</think>
+<action>
+AgentUserInterface.send_message_to_user(content={requested_result})
+</action>

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuditNormalizedTrajectoryObservedV2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "trajectory_id",
+    "scenario_id",
+    "ability",
+    "model",
+    "condition",
+    "task_text",
+    "task",
+    "turns",
+    "agent_actions",
+    "trace_tool_outputs",
+    "evaluation",
+    "time_context",
+    "apps",
+    "qualified_functions",
+    "tool_sequence",
+    "source"
+  ],
+  "properties": {
+    "schema_version": {"const": "audit_normalized_trajectory_observed_v2"},
+    "trajectory_id": {"type": "string"},
+    "scenario_id": {"type": "string"},
+    "ability": {"type": ["string", "null"]},
+    "model": {"type": "string"},
+    "condition": {"type": "string"},
+    "task_text": {"type": "string"},
+    "task": {
+      "type": "object",
+      "required": ["task_for_learning_text", "sanitization_policy"]
+    },
+    "turns": {"type": "array"},
+    "agent_actions": {"type": "array"},
+    "trace_tool_outputs": {"type": "array"},
+    "evaluation": {"type": "object"},
+    "time_context": {"type": "object"},
+    "apps": {"type": "array"},
+    "qualified_functions": {"type": "array"},
+    "tool_sequence": {"type": "array"},
+    "source": {"type": "object"}
+  },
+  "not": {
+    "required": ["llm_learning_view"]
+  }
+}
